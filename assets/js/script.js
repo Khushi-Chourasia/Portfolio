@@ -143,16 +143,18 @@ const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
 navigationLinks.forEach(link => {
-  link.addEventListener("click", function () {
-    const targetPage = this.textContent.trim().toLowerCase();
+  link.addEventListener("click", () => {
+    const target = link.dataset.navLink;
 
-    pages.forEach(page => {
-      page.classList.toggle("active", page.dataset.page === targetPage);
-    });
+    navigationLinks.forEach(nav => nav.classList.remove("active"));
+    pages.forEach(page => page.classList.remove("active"));
 
-    navigationLinks.forEach(nav => {
-      nav.classList.toggle("active", nav === this);
-    });
+    link.classList.add("active");
+
+    const selectedPage = document.querySelector(`[data-page="${target}"]`);
+    if (selectedPage) {
+      selectedPage.classList.add("active");
+    }
 
     window.scrollTo(0, 0);
   });
