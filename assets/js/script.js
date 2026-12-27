@@ -50,8 +50,10 @@ for (let i = 0; i < testimonialsItem.length; i++) {
 }
 
 // add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
+if (modalContainer && modalCloseBtn && overlay) {
+  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
+  overlay.addEventListener("click", testimonialsModalFunc);
+}
 
 
 
@@ -142,11 +144,10 @@ const pages = document.querySelectorAll("[data-page]");
 
 navigationLinks.forEach(link => {
   link.addEventListener("click", function () {
-
-    const selectedPage = this.innerHTML.trim().toLowerCase();
+    const targetPage = this.textContent.trim().toLowerCase();
 
     pages.forEach(page => {
-      page.classList.toggle("active", selectedPage === page.dataset.page);
+      page.classList.toggle("active", page.dataset.page === targetPage);
     });
 
     navigationLinks.forEach(nav => {
@@ -154,6 +155,5 @@ navigationLinks.forEach(link => {
     });
 
     window.scrollTo(0, 0);
-
   });
 });
